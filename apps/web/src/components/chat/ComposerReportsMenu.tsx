@@ -285,7 +285,8 @@ export const ComposerReportsMenu = memo(function ComposerReportsMenu(props: {
           chainVerticalScroll
           scrollFade
           focusRing={false}
-          className="flex h-auto min-h-20 max-h-72 flex-1 flex-col [&_[data-slot=scroll-area-viewport]]:h-auto [&_[data-slot=scroll-area-viewport]]:min-h-0 [&_[data-slot=scroll-area-viewport]]:flex-1"
+          // Give up result space down to one row before the filter grid starts scrolling.
+          className="flex h-auto min-h-20 max-h-72 flex-1 shrink-[999] flex-col [&_[data-slot=scroll-area-viewport]]:h-auto [&_[data-slot=scroll-area-viewport]]:min-h-0 [&_[data-slot=scroll-area-viewport]]:flex-1"
           data-reports-scroll-area="true"
         >
           <div
