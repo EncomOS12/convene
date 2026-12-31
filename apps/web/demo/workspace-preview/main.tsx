@@ -4,15 +4,21 @@ import { DEFAULT_CLIENT_SETTINGS } from "@t3tools/contracts/settings";
 import React from "react";
 import ReactDOM from "react-dom/client";
 
+import { isCipDemo, isWorkspaceLayout } from "./cip-010/fixtures";
 import { __setClientSettingsForTests } from "../../src/hooks/useSettings";
 import { WorkspaceDemoApp, createDemoRouter } from "./WorkspaceDemoApp";
 
 __setClientSettingsForTests({
   ...DEFAULT_CLIENT_SETTINGS,
+  ...(isWorkspaceLayout ? { boringSidebarEnabled: true } : {}),
   onboardingCompletedAt: "2026-05-12T00:00:00.000Z",
   sideThreadOpenTarget: "main",
   threadDetailsItems: { openIn: false },
 });
+
+if (isCipDemo) {
+  document.title = "Convene · CIP-010 Baseline Management";
+}
 
 const router = createDemoRouter();
 
