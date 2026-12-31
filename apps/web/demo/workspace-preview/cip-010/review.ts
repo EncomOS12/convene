@@ -103,10 +103,16 @@ export function review(period: Period, scope: Scope) {
     return { ...row, inBaseline, newSince, justification, otherRole };
   });
   const open = rows.filter((row) => !row.inBaseline || !row.justification);
-  return { period, scope, rows, open, matched: rows.length - open.length };
+  return { period, previousPeriod, scope, rows, open, matched: rows.length - open.length };
 }
 
 export type Review = ReturnType<typeof review>;
+
+export function inventorySources({ period, previousPeriod }: Review) {
+  return previousPeriod
+    ? `${previousPeriod} and ${period} port inventories`
+    : `${period} port inventory`;
+}
 
 export function followUp(row: Review["open"][number]) {
   return [
@@ -140,7 +146,7 @@ export function draftText(result: Review, note: string) {
     "# Ports and services justifications",
     "Draft for human review · Fictional records · No approvals or baseline changes",
     `North River Control Center · ${result.period} · ${result.scope}`,
-    `Sources — baseline BL-104, ${result.period} port inventory, justification library JL-05.`,
+    `Sources — baseline BL-104, ${inventorySources(result)}, justification library JL-05.`,
     [
       "Asset | Port | Service | Baseline | Justification",
       "--- | --- | --- | --- | ---",

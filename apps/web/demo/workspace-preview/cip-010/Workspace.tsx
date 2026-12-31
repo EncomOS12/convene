@@ -41,6 +41,7 @@ import {
   assets,
   draftText,
   followUp,
+  inventorySources,
   library,
   periods,
   review,
@@ -473,7 +474,7 @@ export function RunThread({
         </div>
       ))}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[13px] text-zinc-600">
-        <span>BL-104 · {result.period} inventory · Library JL-05</span>
+        <span>BL-104 · {inventorySources(result)} · Library JL-05</span>
         {!editing && (
           <Button variant="ghost" size="sm" onClick={() => setEditing(true)}>
             <NotebookPen />
