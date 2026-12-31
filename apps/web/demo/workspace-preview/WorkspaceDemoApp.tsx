@@ -55,6 +55,7 @@ import {
 
 const OFFLINE_LANDING_DRAFT_ID = DraftId.make("draft-convene-landing");
 const OFFLINE_LANDING_DRAFT_THREAD_ID = ThreadId.make("thread-draft-convene-landing");
+const returnLabel = isWorkspaceLayout ? "Back to workspace" : "Back to conversation";
 const DEFAULT_LANDING_PATH = `/draft/${OFFLINE_LANDING_DRAFT_ID}`;
 
 function ensureLandingDraft(): DraftId {
@@ -205,7 +206,7 @@ function DemoOfflineSectionNotice({ title }: { readonly title: string }) {
               )
             }
           >
-            {isWorkspaceLayout ? "Back to workspace" : "Back to conversation"}
+            {returnLabel}
           </Button>
         </EmptyContent>
       </Empty>
@@ -223,7 +224,7 @@ function DemoSettingsPage() {
     <SidebarInset role="main" className="h-dvh min-h-0 overflow-y-auto">
       <WorkspacePageHeader electron={false} className="border-b border-border">
         <Link to="/settings/about">About</Link>
-        <Link to="/">Back to conversation</Link>
+        <Link to="/">{returnLabel}</Link>
       </WorkspacePageHeader>
       {licenses ? <OpenSourceLicensesPanel /> : <OpenSourceLicensesRow />}
     </SidebarInset>
