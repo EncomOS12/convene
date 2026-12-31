@@ -13,7 +13,19 @@ __setClientSettingsForTests({
   ...(isWorkspaceLayout ? { boringSidebarEnabled: true } : {}),
   onboardingCompletedAt: "2026-05-12T00:00:00.000Z",
   sideThreadOpenTarget: "main",
-  threadDetailsItems: { openIn: false },
+  threadDetailsItems: {
+    openIn: false,
+    ...(isWorkspaceLayout
+      ? {
+          workspace: false,
+          branch: false,
+          changes: false,
+          repositories: false,
+          scripts: false,
+          servers: false,
+        }
+      : {}),
+  },
 });
 
 if (isCipDemo) {

@@ -362,7 +362,7 @@ export function RunThread({
             {result.period} · North River Control Center · {result.scope}
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button
             variant="outline"
             disabled={editing}
@@ -376,10 +376,10 @@ export function RunThread({
               })
             }
           >
-            <RotateCcw /> Run again
+            <RotateCcw className="hidden min-[360px]:block" /> Run again
           </Button>
           <Button onClick={() => exportDraft(run, savedNote)} disabled={editing}>
-            <Download /> Export draft
+            <Download className="hidden min-[360px]:block" /> Export draft
           </Button>
         </div>
       </div>
