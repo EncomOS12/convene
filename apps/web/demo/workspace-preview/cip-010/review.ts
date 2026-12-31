@@ -85,18 +85,22 @@ function sameService(a: Service, b: Service) {
 }
 
 export function review(period: Period, scope: Scope) {
+  const previousPeriod = periods[periods.indexOf(period) + 1];
   const observed = inventories[period].filter(
     (row) => scope === "All assets" || row.asset === scope,
   );
   const rows = observed.map((row) => {
-    const inBaseline = baseline.some((item) => item.asset === row.asset && sameService(item, row));
+    const matches = (item: PortRecord) => item.asset === row.asset && sameService(item, row);
+    const inBaseline = baseline.some(matches);
+    const newSince =
+      previousPeriod && !inventories[previousPeriod].some(matches) ? previousPeriod : undefined;
     const justification = library.find(
       (item) => item.role === assets[row.asset] && sameService(item, row),
     );
     const otherRole = library.find(
       (item) => item.role !== assets[row.asset] && sameService(item, row),
     );
-    return { ...row, inBaseline, justification, otherRole };
+    return { ...row, inBaseline, newSince, justification, otherRole };
   });
   const open = rows.filter((row) => !row.inBaseline || !row.justification);
   return { period, scope, rows, open, matched: rows.length - open.length };
@@ -106,7 +110,10 @@ export type Review = ReturnType<typeof review>;
 
 export function followUp(row: Review["open"][number]) {
   return [
-    !row.inBaseline && "This port is absent from BL-104.",
+    !row.inBaseline &&
+      (row.newSince
+        ? `This port is absent from BL-104 and the ${row.newSince} inventory.`
+        : "This port is absent from BL-104."),
     !row.justification &&
       row.otherRole &&
       `${row.otherRole.id} applies only to the ${row.otherRole.role.toLowerCase()} role.`,

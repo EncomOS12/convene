@@ -17,7 +17,7 @@ Open `demo/workspace-preview/dist/Convene-workspace-light-providers-logo.html` i
 ## Try a review
 
 1. In **CIP-010 Baseline Management**, open **Justification library**. Both the gateway and historian use HTTPS on TCP 443 for different reasons. Only the gateway has a reason for TCP 8443.
-2. In **Workflows**, run **Ports & services justifications** for December 2026 and all assets. Four observations match the baseline and library. The historian's TCP 8443 is new and needs a reviewer.
+2. In **Workflows**, run **Ports & services justifications** for December 2026 and all assets. Four observations match the baseline and library. The historian's TCP 8443 is absent from both the baseline and November inventory and needs a reviewer.
 3. Save a fictional note and export the Markdown draft. Select **Run again** to create a separate thread, then reopen the first run to see its note.
 4. Return to **Workflows** and narrow the scope to the gateway or compare with November. The previous runs stay in the same workspace.
 

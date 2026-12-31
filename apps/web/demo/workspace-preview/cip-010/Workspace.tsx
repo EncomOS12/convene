@@ -435,7 +435,7 @@ export function RunThread({
               {row.inBaseline ? (
                 <span className="flex items-center gap-1 text-teal-800">
                   <Check className="size-4" />
-                  Listed<span className="lg:hidden">in baseline</span>
+                  Listed<span className="lg:hidden"> in baseline</span>
                 </span>
               ) : (
                 <Badge variant="warning" size="lg">

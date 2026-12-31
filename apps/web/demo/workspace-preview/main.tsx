@@ -10,7 +10,9 @@ import { WorkspaceDemoApp, createDemoRouter } from "./WorkspaceDemoApp";
 
 __setClientSettingsForTests({
   ...DEFAULT_CLIENT_SETTINGS,
-  ...(isWorkspaceLayout ? { boringSidebarEnabled: true } : {}),
+  ...(isWorkspaceLayout
+    ? { boringSidebarEnabled: true, sidebarProjectSortOrder: "manual" as const }
+    : {}),
   onboardingCompletedAt: "2026-05-12T00:00:00.000Z",
   sideThreadOpenTarget: "main",
   threadDetailsItems: {

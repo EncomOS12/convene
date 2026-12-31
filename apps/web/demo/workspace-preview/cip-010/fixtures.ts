@@ -77,8 +77,8 @@ export function runReview(
 }
 
 export const runs = [
-  runReview("November 2026", "All assets", 2, daysAgo(6)),
-  runReview("October 2026", "All assets", 1, daysAgo(36)),
+  runReview("November 2026", "All assets", 2, daysAgo(30)),
+  runReview("October 2026", "All assets", 1, daysAgo(61)),
 ];
 
 export const sampleThreads = [
