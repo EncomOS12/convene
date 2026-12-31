@@ -150,7 +150,25 @@ const McpServerUpdateTool = Tool.make("t3_mcp_server_update", {
     servers: Schema.Record(McpServerName, mcpServerFields(McpValueRead)),
   }),
 }).annotate(Tool.Destructive, true);
+const ConveneHelpTool = Tool.make("convene_help", {
+  description: "Inspect Convene’s web report catalog and how /reports works.",
+  success: Schema.Struct({
+    webComposer: Schema.Struct({
+      command: Schema.String,
+      catalog: Schema.String,
+      choices: Schema.Number,
+      action: Schema.String,
+      templates: Schema.String,
+      review: Schema.String,
+      views: Schema.Array(Schema.Struct({ title: Schema.String, description: Schema.String })),
+    }),
+  }),
+})
+  .annotate(Tool.Readonly, true)
+  .annotate(Tool.Destructive, false);
+
 export const EnvironmentToolkit = Toolkit.make(
+  ConveneHelpTool,
   EnvironmentReadTool,
   EnvironmentPreferencesTool,
   McpServersReadTool,

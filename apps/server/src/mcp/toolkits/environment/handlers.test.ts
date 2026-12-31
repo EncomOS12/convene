@@ -328,3 +328,21 @@ it("preferences cuts writing-style instructions at a whole grapheme", () => {
     truncated: true,
   });
 });
+
+it.effect("convene_help exposes the public picker without private template paths", () =>
+  Effect.gen(function* () {
+    const toolkit = yield* EnvironmentToolkit;
+    const results = yield* toolkit
+      .handle("convene_help", {})
+      .pipe(Stream.unwrap, Stream.runCollect);
+    const help = results.at(-1)?.result;
+    expect(help).toMatchObject({
+      webComposer: {
+        command: "/reports",
+        choices: 54,
+        views: expect.arrayContaining([expect.objectContaining({ title: "Evidence" })]),
+      },
+    });
+    expect(JSON.stringify(help)).not.toContain("06 AI Team");
+  }).pipe(Effect.provide(layerEnvironment())),
+);
