@@ -1,4 +1,19 @@
 {
+  "44be669bf7f8da22": "Leer la ayuda de Convene",
+  "83b7883f31f25842": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Se leyó la ayuda de Convene",
+        "declined": "Se rechazó la lectura de la ayuda de Convene",
+        "failed": "No se pudo leer la ayuda de Convene",
+        "inProgress": "Leyendo la ayuda de Convene",
+        "other": "Leyendo la ayuda de Convene",
+        "stopped": "Se detuvo la lectura de la ayuda de Convene"
+      }
+    ]
+  ],
   "b5c8e11a711e4267": "Se consultó la ayuda de Convene",
   "d4b73dc5d84ceca7": "Se intentó consultar la ayuda de Convene",
   "50b334d6f70f8d11": "Audio original",

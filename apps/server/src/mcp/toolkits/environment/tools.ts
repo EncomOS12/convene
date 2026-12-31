@@ -155,12 +155,20 @@ const ConveneHelpTool = Tool.make("convene_help", {
   success: Schema.Struct({
     webComposer: Schema.Struct({
       command: Schema.String,
-      catalog: Schema.String,
       choices: Schema.Number,
       action: Schema.String,
       templates: Schema.String,
       review: Schema.String,
-      views: Schema.Array(Schema.Struct({ title: Schema.String, description: Schema.String })),
+      standards: Schema.Array(
+        Schema.Struct({
+          standard: Schema.String,
+          title: Schema.String,
+          reports: Schema.Array(Schema.String),
+        }),
+      ),
+      generalViews: Schema.Array(
+        Schema.Struct({ title: Schema.String, description: Schema.String }),
+      ),
     }),
   }),
 })

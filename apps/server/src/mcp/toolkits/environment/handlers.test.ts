@@ -340,7 +340,13 @@ it.effect("convene_help exposes the public picker without private template paths
       webComposer: {
         command: "/reports",
         choices: 54,
-        views: expect.arrayContaining([expect.objectContaining({ title: "Evidence" })]),
+        standards: expect.arrayContaining([
+          expect.objectContaining({
+            standard: "CIP-007-6",
+            reports: expect.arrayContaining(["System Security and Patch Report", "Patch sources"]),
+          }),
+        ]),
+        generalViews: expect.arrayContaining([expect.objectContaining({ title: "Evidence" })]),
       },
     });
     expect(JSON.stringify(help)).not.toContain("06 AI Team");
